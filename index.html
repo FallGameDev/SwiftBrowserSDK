@@ -156,7 +156,7 @@ footer { margin-top:80px; border-top:1px solid var(--line); padding:34px 0 50px;
   <details><summary>Is it safe? Why does my Mac warn me?</summary><p>The warning shows up because the app is not signed with a paid Apple Developer certificate. The updater checks every download against its checksum from GitHub, and you can read all of the code in the project.</p></details>
   <details><summary>Does it work on Windows or Linux?</summary><p>Not right now. Swift Browser is made for macOS (Apple Silicon and Intel).</p></details>
   <details><summary>Can I use my Chrome extensions?</summary><p>You can load unpacked Chrome extensions from a folder in Settings. Installing straight from the Chrome Web Store does not work yet.</p></details>
-  <details><summary>Can I bring my bookmarks?</summary><p>Yes. Swift can import them from Chrome, Brave, Edge, Opera, Opera GX and Vivaldi, or from an HTML file from Firefox or Safari.</p></details>
+  <details><summary>Can I bring my bookmarks?</summary><p>Yes. Swift can import bookmarks, history and cookies (so you stay signed in) from Chrome, Brave, Edge, Vivaldi, Arc, Opera, Opera GX and Firefox. From Safari it can import bookmarks and history. You can also use a bookmarks HTML file.</p></details>
   <details><summary>Google says "This browser may not be secure". What do I do?</summary><p>Update to the newest version. If it still happens, open the tools menu, choose <b>Request Site As</b>, and pick Safari.</p></details>
   <details><summary>How do I turn off automatic updates?</summary><p>Open <b>Settings</b> and switch off <b>Update Swift automatically</b>. You can still choose Check for Updates from the menu any time.</p></details>
 </div></section>
@@ -169,7 +169,7 @@ footer { margin-top:80px; border-top:1px solid var(--line); padding:34px 0 50px;
 // Swift Browser download page.
 // Change REPO to your GitHub "owner/name" and the whole page follows it.
 // ===========================================================================
-const REPO = 'FallGameDev/swift-browser';
+const REPO = 'FallGameDev/SwiftBrowserSDK';
 const $ = (s) => document.querySelector(s);
 
 // Tiny SVG icon set (same look as the browser itself)
@@ -210,9 +210,10 @@ const FEATURES = [
   ['chat', 'Sidebar apps', 'WhatsApp, Discord, Telegram, Spotify, ChatGPT, Claude and more open in a side panel. Add your own.', ['Opera']],
   ['wrench', 'Page tools', 'Reader mode, force dark mode, picture in picture, volume booster, video speed, screenshots and save as PDF.', ['Firefox', 'Opera']],
   ['search', 'Smart address bar', 'Suggestions from history and the web. Type @yt, @w, @gh or @maps to search a site. Press Cmd+K for the command palette.', ['Chrome', 'Vivaldi']],
-  ['bookmark', 'Easy move-in', 'Import bookmarks from Chrome, Brave, Edge, Opera, Opera GX and Vivaldi. Load Chrome extensions from a folder.', []],
+  ['bookmark', 'Easy move-in', 'Import bookmarks, history and logins from Chrome, Brave, Edge, Vivaldi, Arc, Opera, Firefox and Safari. Load Chrome extensions from a folder.', []],
   ['update', 'Automatic updates', 'Finds new versions on GitHub, downloads them, checks them, and shows you what changed.', []],
   ['sliders', 'Make it yours', 'Six themes, any accent color, custom wallpapers, per-site zoom and a user agent switcher.', []],
+  ['moon', 'Cheetah Run', 'No internet? A pixel cheetah is ready to jump over bushes. It pops up on the offline page.', []],
   ['globe', 'Real Chromium', 'The same engine as Chrome, so the sites you use work the way you expect.', ['Chrome']]
 ];
 $('#feature-grid').append(...FEATURES.map(([ic, t, p, from]) =>
